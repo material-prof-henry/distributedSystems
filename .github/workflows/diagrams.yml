@@ -1,0 +1,48 @@
+
+name: Renderiza diagramas Graphviz
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'diagramas/**/*.dot'
+      - '.github/workflows/diagrams.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instala Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+
+      - name: Renderiza diagramas
+        run: |
+          find diagramas -name '*.dot' -type f | while read file; do
+            name="${file#diagramas/}"
+            output="imagens/${name%.dot}.svg"
+
+            mkdir -p "$(dirname "$output")"
+            dot -Tsvg "$file" -o "$output"
+          done
+
+      - name: Salva SVGs gerados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A imagens/
+          git diff --cached --quiet && exit 0
+
+          git commit -m "tarefa: renderiza diagramas Graphviz"
+          git push

@@ -1,0 +1,42 @@
+digraph DistributedSystem {
+    graph [
+        bgcolor="transparent",
+        rankdir=TB,
+        nodesep=0.2,
+        ranksep=0.15
+    ];
+
+    node [shape=plain, fontname="Arial"];
+
+    diagram [label=<
+        <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="5" CELLPADDING="7">
+            <TR>
+                <TD>Computador 1</TD>
+                <TD>Computador 2</TD>
+                <TD>Computador 3</TD>
+                <TD>Computador 4</TD>
+            </TR>
+            <TR>
+                <TD BORDER="1">Aplicação A</TD>
+                <TD BORDER="1" COLSPAN="2">Aplicação B</TD>
+                <TD BORDER="1">Aplicação C</TD>
+            </TR>
+            <TR>
+                <TD BORDER="1" COLSPAN="4" BGCOLOR="#eeeeee">
+                    Camada do sistema distribuído (middleware)
+                </TD>
+            </TR>
+            <TR>
+                <TD BORDER="1">SO Local 1</TD>
+                <TD BORDER="1">SO Local 2</TD>
+                <TD BORDER="1">SO Local 3</TD>
+                <TD BORDER="1">SO Local 4</TD>
+            </TR>
+            <TR>
+                <TD COLSPAN="4">
+                    <FONT POINT-SIZE="12">Rede</FONT>
+                </TD>
+            </TR>
+        </TABLE>
+    >];
+}
